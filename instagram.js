@@ -47,7 +47,7 @@
     W = palco.clientWidth; H = palco.clientHeight; mob = W < 820 && W < H * 1.1;
     cw = mob ? Math.min(W * .30, H * .2) : Math.min(W / 1440, H / 780) * 218;
     caixa.style.setProperty('--cw', cw);
-    alturaSec = innerHeight * 5.2;
+    alturaSec = innerHeight * 3;
     sec.style.height = alturaSec + 'px';
     topSec = sec.getBoundingClientRect().top + scrollY;
   }
@@ -130,6 +130,7 @@
   function loop(agora) {
     if (!ativo) return;
     const dt = Math.min(64, agora - tAnt); tAnt = agora;
+    topSec = sec.getBoundingClientRect().top + scrollY;
     const p = clamp((scrollY - topSec) / (alturaSec - innerHeight), 0, 1);
     const te = (agora - entrouEm) / 1000;
     cards.forEach(c => {

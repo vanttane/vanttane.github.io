@@ -20,6 +20,7 @@
 <link rel="icon" type="image/png" sizes="64x64" href="icone-64.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icone-32.png">
 <link rel="apple-touch-icon" href="icone-180.png">
+<link rel="preload" as="image" href="videos/autonomia.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -82,7 +83,7 @@ img,video{display:block}
 .palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .palco canvas{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
 .itens{position:absolute;inset:0}
-.item{position:absolute;left:0;top:0;will-change:transform,opacity;cursor:pointer}
+.item{position:absolute;left:0;top:0;visibility:hidden;will-change:transform,opacity;cursor:pointer}
 .quadro{position:relative;width:100%;height:100%;overflow:hidden;background:#000;box-shadow:0 30px 60px -20px rgba(0,0,0,.9);transition:transform .5s var(--out)}
 .quadro img,.quadro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .quadro img{filter:grayscale(1) brightness(.55);transition:filter .6s ease}
@@ -143,7 +144,7 @@ img,video{display:block}
 
 /* ---------- entrada ---------- */
 .entrada{position:absolute;inset:0;z-index:6;will-change:opacity}
-.entrada-fundo{position:absolute;inset:0;overflow:hidden;will-change:filter,transform,opacity}
+.entrada-fundo{position:absolute;inset:0;overflow:hidden;will-change:filter,transform,opacity;background:#0a0a0a url(videos/autonomia.jpg) center/cover no-repeat}
 .entrada-fundo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
 .entrada-fundo video.on,.entrada-fundo .fundo-yt.on{opacity:1}
 .fundo-yt{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;overflow:hidden}
@@ -167,8 +168,9 @@ img,video{display:block}
 .dq img,.dq video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .dq video{opacity:0;transition:opacity .4s}
 .dq:hover video{opacity:1}
-.dq span{position:absolute;left:8px;bottom:8px;right:8px;font-size:10px;letter-spacing:.16em;text-shadow:0 1px 8px #000}
-.dq i{position:absolute;left:0;top:0;height:2px;background:var(--red);width:0}
+.dq::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.85) 0,rgba(0,0,0,.35) 55%,rgba(0,0,0,.1) 100%);pointer-events:none}
+.dq span{position:absolute;z-index:1;left:8px;bottom:8px;right:8px;font-size:10px;letter-spacing:.1em;line-height:1.3;text-align:left}
+.dq i{position:absolute;z-index:1;left:0;top:0;height:2px;background:var(--red);width:0}
 .dq.on{border-color:#fff}
 .dq.on i{animation:barra var(--dur,9s) linear forwards}
 @keyframes barra{to{width:100%}}
@@ -177,7 +179,8 @@ img,video{display:block}
   .entrada h1{font-size:clamp(40px,12vw,72px)}
   .entrada-dir{top:auto;bottom:210px;left:var(--gut);right:auto;align-items:flex-start;text-align:left}
   .destaques{left:var(--gut);right:var(--gut);bottom:72px}
-  .dq{flex:1;width:auto}
+  .dq{flex:1;width:auto;aspect-ratio:4/3}
+  .dq span{left:7px;right:5px;bottom:7px;letter-spacing:.02em}
   .role{display:none}
 }
 
@@ -920,6 +923,8 @@ function mostrarDestaque(k){
   if (DESTAQUES.length > 1) dqTimer = setTimeout(() => mostrarDestaque((dqAtual + 1) % DESTAQUES.length), DQ_TEMPO);
 }
 if (DESTAQUES.length) mostrarDestaque(0);
+// quando o primeiro vídeo já está rodando, a capa de espera sai de trás
+if (fundoVids[0]) fundoVids[0].addEventListener('playing', () => setTimeout(() => { fundo.style.backgroundImage = 'none'; }, 1400), { once: true });
 document.getElementById('assistir-entrada').addEventListener('click', () => abrirPlayer(DESTAQUES[dqAtual][0]));
 
 /* =====================================================================

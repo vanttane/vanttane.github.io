@@ -82,13 +82,16 @@
   // ---------------- tamanho da seção (rolagem) ----------------
   let SEGF = 0, secTop = 0;
   function medirSecao() {
-    SEGF = Math.max(70, innerHeight * .13);
+    SEGF = innerHeight * .06;
     sec.style.height = (innerHeight + (N - 1) * SEGF) + 'px';
     secTop = sec.getBoundingClientRect().top + scrollY;
   }
   medirSecao();
   addEventListener('resize', medirSecao);
-  const progressoAlvo = () => Math.max(0, Math.min(N - 1, (scrollY - secTop) / SEGF));
+  const progressoAlvo = () => {
+    secTop = sec.getBoundingClientRect().top + scrollY; // confere sempre: textos acima podem mudar de altura
+    return Math.max(0, Math.min(N - 1, (scrollY - secTop) / SEGF));
+  };
 
   // ---------------- detalhe (foto grande) ----------------
   const det = document.getElementById('fx-detalhe');
