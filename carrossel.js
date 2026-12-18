@@ -54,6 +54,8 @@
     ['bloco-22', 'BOP', 1000, 787],
     ['bloco-20', 'BOP', 874, 1000],
   ];
+  const limite = +((document.getElementById('fotos') || {}).dataset || {}).max || 0; // <section data-max="14">
+  if (limite) FOTOS.length = Math.min(FOTOS.length, limite);
   const N = FOTOS.length;
   const cont = {}; // numeração por projeto: AF 01, AF 02…
   const CARDS = FOTOS.map(([g, p, w, h]) => { cont[p] = (cont[p] || 0) + 1; return { thumb: 'fotos/carrossel/' + g + '.jpg', grande: 'fotos/' + g + '.jpg', proj: p, cod: p + ' ' + String(cont[p]).padStart(2, '0'), aspecto: w / h }; });
