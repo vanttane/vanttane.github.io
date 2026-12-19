@@ -14,7 +14,7 @@
     BOP: { nome: 'BLOCO OS PIORES', cliente: 'Carnaval com Vibe',
       desc: 'Carnaval de rua com o Bloco Os Piores e a ativação da Vibe: multidão, palco e gente de verdade na frente da câmera.' },
   };
-  // [foto, projeto, largura, altura] — versão leve em fotos/carrossel/, grande em fotos/
+  // [foto, projeto, largura, altura] — versão leve (-p) e grande em fotos/leves/
   const FOTOS = [
     ['a-01', 'AF', 666, 1000],
     ['01', 'AF', 563, 1000],
@@ -58,7 +58,7 @@
   if (limite) FOTOS.length = Math.min(FOTOS.length, limite);
   const N = FOTOS.length;
   const cont = {}; // numeração por projeto: AF 01, AF 02…
-  const CARDS = FOTOS.map(([g, p, w, h]) => { cont[p] = (cont[p] || 0) + 1; return { thumb: 'fotos/carrossel/' + g + '.jpg', grande: 'fotos/' + g + '.jpg', proj: p, cod: p + ' ' + String(cont[p]).padStart(2, '0'), aspecto: w / h }; });
+  const CARDS = FOTOS.map(([g, p, w, h]) => { cont[p] = (cont[p] || 0) + 1; return { thumb: 'fotos/leves/' + g + '-p.webp', grande: 'fotos/leves/' + g + '.webp', proj: p, cod: p + ' ' + String(cont[p]).padStart(2, '0'), aspecto: w / h }; });
 
   const sec = document.getElementById('fotos');
   const palco = document.getElementById('fx-palco');

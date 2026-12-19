@@ -20,7 +20,7 @@
 <link rel="icon" type="image/png" sizes="64x64" href="icone-64.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icone-32.png">
 <link rel="apple-touch-icon" href="icone-180.png">
-<link rel="preload" as="image" href="videos/autonomia.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="videos/leves/autonomia.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -144,7 +144,7 @@ img,video{display:block}
 
 /* ---------- entrada ---------- */
 .entrada{position:absolute;inset:0;z-index:6;will-change:opacity}
-.entrada-fundo{position:absolute;inset:0;overflow:hidden;will-change:filter,transform,opacity;background:#0a0a0a url(videos/autonomia.jpg) center/cover no-repeat}
+.entrada-fundo{position:absolute;inset:0;overflow:hidden;will-change:filter,transform,opacity;background:#0a0a0a url(videos/leves/autonomia.webp) center/cover no-repeat}
 .entrada-fundo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
 .entrada-fundo video.on,.entrada-fundo .fundo-yt.on{opacity:1}
 .fundo-yt{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;overflow:hidden}
@@ -603,21 +603,21 @@ section{position:relative;padding:clamp(96px,14vh,160px) var(--gut)}
    - entrada: true = aparece também na página principal
    ===================================================================== */
 const OBRAS = [
-  {yt:'pvDhxaJbfpA', video:'videos/autonomia.mp4', loop:'videos/autonomia-loop.mp4', poster:'videos/autonomia.jpg', entrada:true, dur:'02:05',
+  {yt:'pvDhxaJbfpA', video:'videos/autonomia.mp4', loop:'videos/leves/autonomia.mp4', poster:'videos/leves/autonomia.webp', mini:'videos/leves/autonomia-p.webp', entrada:true, dur:'02:05',
    titulo:'Autonomia Facial', tipo:'Fashion film', quem:'SP Paris x Thart',
    desc:'Moda, rua e balaclava: o fashion film que virou marco da Vanttane. Direção de arte, luz e atitude em cada quadro.'},
-  {video:'videos/vmartin.mp4', loop:'videos/vmartin-loop.mp4', poster:'videos/vmartin.jpg', dur:'03:31',
+  {video:'videos/vmartin.mp4', loop:'videos/leves/vmartin.mp4', poster:'videos/leves/vmartin.webp', mini:'videos/leves/vmartin-p.webp', dur:'03:31',
    titulo:'Clipe VMartin', tipo:'Videoclipe', quem:'VMartin',
    desc:'Noite, carro, bar e corrente no peito. Um clipe de rap com câmera na mão e cor de cinema.'},
-  {video:'videos/trichology.mp4', loop:'videos/trichology-loop.mp4', poster:'videos/trichology.jpg', entrada:true, dur:'01:51',
+  {video:'videos/trichology.mp4', loop:'videos/leves/trichology.mp4', poster:'videos/leves/trichology.webp', mini:'videos/leves/trichology-p.webp', entrada:true, dur:'01:51',
    titulo:'Trichology Experience 2026', tipo:'Aftermovie de evento', quem:'Trichology Experience',
    desc:'Palco, entrevistas, bastidores e público: um evento inteiro contado em menos de dois minutos.'},
-  {video:'videos/show-trecho.mp4', loop:'videos/show-loop.mp4', poster:'videos/show.jpg', dur:'02:00',
+  {video:'videos/show-trecho.mp4', loop:'videos/leves/show.mp4', poster:'videos/leves/show.webp', mini:'videos/leves/show-p.webp', dur:'02:00',
    titulo:'Sound Wizards', tipo:'Show ao vivo', quem:'Sound Wizards',
    desc:'Sessão ao vivo da Sound Wizards gravada em estúdio: banda inteira, luz vermelha e o som do jeito que ele é. Aqui, dois minutos da apresentação.'},
-  {yt:'16Ds0BUcLGo', titulo:'O que eu sei falar sobre amor', tipo:'Poesia', quem:'Pathy Muniz',
+  {yt:'16Ds0BUcLGo', mini:'videos/leves/amor-p.webp', titulo:'O que eu sei falar sobre amor', tipo:'Poesia', quem:'Pathy Muniz',
    desc:'Poesia, batalha de rima e uma pergunta: o que é amor? Um projeto que a Pathy chamou de sonho realizado.'},
-  {yt:'fX_-BBYLJjo', titulo:'Balta no Beco', tipo:'Ao vivo', quem:'Gustavo Balta',
+  {yt:'fX_-BBYLJjo', mini:'videos/leves/balta-p.webp', titulo:'Balta no Beco', tipo:'Ao vivo', quem:'Gustavo Balta',
    desc:'Quatro músicas, uma noite e a câmera no meio da roda. Tive Razão, Samurai, Trilha do Amor e Som do Tambor.'},
 ];
 
@@ -627,9 +627,11 @@ const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const pad = n => String(n).padStart(2, '0');
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const suave = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
-const capa = (o, q) => o.poster || ('https://i.ytimg.com/vi/' + o.yt + '/' + (q || 'maxresdefault') + '.jpg');
+// trecho de fundo: no celular usa a versão menor
+const trecho = o => matchMedia('(max-width:859px)').matches ? o.loop.replace('.mp4', '-m.mp4') : o.loop;
+const capa = (o, q) => o.mini || o.poster || ('https://i.ytimg.com/vi/' + o.yt + '/' + (q || 'maxresdefault') + '.jpg');
 function cuidarCapa(img, o){
-  if (o.poster) return;
+  if (o.mini || o.poster) return;
   img.onload = () => { if (img.naturalWidth <= 120) img.onerror(); };
   img.onerror = () => { if (img.src.includes('maxres')) img.src = capa(o, 'hqdefault'); };
 }
@@ -695,7 +697,7 @@ if (location.hash.length > 1) {
 /* =====================================================================
    PÁGINA PRINCIPAL (entrada)
    ===================================================================== */
-const MAKING_MC = {video:'videos/montecristo.mp4', loop:'videos/montecristo-loop.mp4', poster:'videos/montecristo.jpg', dur:'00:41',
+const MAKING_MC = {video:'videos/montecristo.mp4', loop:'videos/leves/montecristo.mp4', poster:'videos/leves/montecristo.webp', mini:'videos/leves/montecristo-p.webp', dur:'00:41',
   titulo:'Monte Cristo', tipo:'Making of', quem:'Monte Cristo'};
 const DESTAQUES = OBRAS.map((o, i) => [o, i]).filter(([o]) => o.entrada);
 DESTAQUES.splice(1, 0, [MAKING_MC, -1]);
@@ -713,14 +715,14 @@ const fundoVids = DESTAQUES.map(([o]) => {
     fundo.appendChild(d); return d;
   }
   const v = document.createElement('video');
-  v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto'; v.poster = o.poster; v.src = o.loop;
+  v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none'; v.dataset.src = trecho(o); v.dataset.poster = o.poster;
   v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
   fundo.appendChild(v); return v;
 });
 const dqEls = DESTAQUES.map(([o, i], k) => {
   const b = document.createElement('button');
   b.className = 'dq'; b.setAttribute('aria-label', 'Assistir ' + o.titulo);
-  b.innerHTML = '<img alt="" src="' + capa(o) + '">' + (o.loop ? '<video muted loop playsinline preload="none" src="' + o.loop + '"></video>' : '') + '<i></i><span class="rot">' + pad(k+1) + ' · ' + o.tipo + '</span>';
+  b.innerHTML = '<img alt="" fetchpriority="low" src="' + capa(o) + '">' + (o.loop ? '<video muted loop playsinline preload="none" src="' + trecho(o) + '"></video>' : '') + '<i></i><span class="rot">' + pad(k+1) + ' · ' + o.tipo + '</span>';
   cuidarCapa(b.querySelector('img'), o);
   const v = b.querySelector('video');
   if (v) { b.addEventListener('mouseenter', () => v.play().catch(() => {})); b.addEventListener('mouseleave', () => v.pause()); }
@@ -729,8 +731,19 @@ const dqEls = DESTAQUES.map(([o, i], k) => {
 });
 let dqAtual = -1, dqTimer = null;
 const DQ_TEMPO = 9000;
+// carrega um vídeo por vez: a capa primeiro, depois o primeiro vídeo, e cada seguinte só pouco antes da vez dele
+let fundoLiberado = false, prepTimer = null;
+function prepararFundo(k){
+  const v = fundoVids[k];
+  if (!fundoLiberado || !v || v.tagName !== 'VIDEO' || !v.dataset.src) return;
+  v.poster = v.dataset.poster; v.preload = 'auto'; v.src = v.dataset.src;
+  delete v.dataset.src;
+}
 function mostrarDestaque(k){
   dqAtual = k;
+  prepararFundo(k);
+  clearTimeout(prepTimer);
+  prepTimer = setTimeout(() => prepararFundo((k + 1) % DESTAQUES.length), DQ_TEMPO - 4500);
   fundoVids.forEach((v, j) => {
     v.classList.toggle('on', j === k);
     if (j === k) { if (v.tagName === 'VIDEO') v.currentTime = 0; v.play().catch(() => {}); } else setTimeout(() => { if (j !== dqAtual) v.pause(); }, 1300);
@@ -742,6 +755,11 @@ function mostrarDestaque(k){
   if (DESTAQUES.length > 1) dqTimer = setTimeout(() => mostrarDestaque((dqAtual + 1) % DESTAQUES.length), DQ_TEMPO);
 }
 if (DESTAQUES.length) mostrarDestaque(0);
+(() => {
+  const liberar = () => { if (fundoLiberado) return; fundoLiberado = true; prepararFundo(dqAtual); const v = fundoVids[dqAtual]; if (v && ultimaFase !== 'anel') v.play().catch(() => {}); };
+  const im = new Image(); im.onload = im.onerror = liberar; im.src = DESTAQUES[0][0].poster;
+  setTimeout(liberar, 2500);
+})();
 // quando o primeiro vídeo já está rodando, a capa de espera sai de trás
 if (fundoVids[0]) fundoVids[0].addEventListener('playing', () => setTimeout(() => { fundo.style.backgroundImage = 'none'; }, 1400), { once: true });
 document.getElementById('assistir-entrada').addEventListener('click', () => abrirPlayer(DESTAQUES[dqAtual][0]));
@@ -761,8 +779,8 @@ const itens = OBRAS.map((o, i) => {
   const el = document.createElement('div');
   el.className = 'item'; el.dataset.i = i;
   el.innerHTML = '<div class="item-rot rot"><b>Take ' + pad(i+1) + '</b><span>' + o.tipo + '</span></div>'
-    + '<div class="quadro"><img alt="" src="' + capa(o) + '" draggable="false">'
-    + (o.loop ? '<video muted loop playsinline preload="none" src="' + o.loop + '"></video>' : '')
+    + '<div class="quadro"><img alt="" fetchpriority="low" src="' + capa(o) + '" draggable="false">'
+    + (o.loop ? '<video muted loop playsinline preload="none" src="' + trecho(o) + '"></video>' : '')
     + '<div class="mira"><i></i><i></i><i></i><i></i><span></span></div></div>';
   cuidarCapa(el.querySelector('img'), o);
   const v = el.querySelector('video');
